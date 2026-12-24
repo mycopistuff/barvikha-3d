@@ -18,7 +18,7 @@ function loadAsset(k,data){waiting.get(k)?.(data);waiting.delete(k)}
 function request(k){return new Promise((res,rej)=>{const script=document.createElement('script');waiting.set(k,res);script.src='data/'+k+'.js';script.onload=()=>script.remove();script.onerror=()=>{waiting.delete(k);script.remove();rej(Error('Нет файла модели'))};document.head.appendChild(script)})}
 function release(o){if(!o)return;scene.remove(o);o.traverse(m=>{if(m.isMesh){m.geometry.dispose();for(let mt of m.material){mt.userData.tex?.dispose();mt.dispose()}}})}
 function styleModel(){model?.traverse(m=>{if(!m.isMesh)return;for(let mt of m.material){mt.map=mode===0?mt.userData.tex:null;mt.color.set(mode===2?0xff975e:mt.map?0xffffff:0xc3cad6);mt.wireframe=mode===2;mt.needsUpdate=true}})}
-function fit(){ctrl.reset();const a=camera.aspect,d=Math.max(height,width/Math.max(.3,a))*.5/Math.tan(camera.fov*Math.PI/360)*(canvas.clientHeight<800?1.51:1.36)+depth*.35;camera.position.set(.12*d,.09*d,d);ctrl.target.set(0,0,0);ctrl.maxDistance=d*4;ctrl.update()}
+function fit(){ctrl.reset();const a=camera.aspect,d=Math.max(height,width/Math.max(.3,a))*.5/Math.tan(camera.fov*Math.PI/360)*(innerWidth<=680?Math.max(1.54,canvas.clientHeight/Math.max(canvas.clientHeight*.48,canvas.clientHeight-285)):canvas.clientHeight<800?1.51:1.36)+depth*.35;camera.position.set(.12*d,.09*d,d);ctrl.target.set(0,0,0);ctrl.maxDistance=d*4;ctrl.update()}
 async function show(x){
  active=x;release(model);model=null;grid.position.y=shadow.position.y=-1
  if(!x.t)return

@@ -33,3 +33,11 @@ main.light{background:radial-gradient(#f5f6fa,#c6ccd3);color:#1a1d25}.light #tag
 @media(max-width:680px){.bottom .pack{display:flex;margin:0;padding:7px 10px;gap:5px;height:36px}.bottom .pack span{font-size:0}.bottom .pack span:before{content:"39 скинов · ZIP";font-size:12px}.bottom .pack small{display:none}.pager{gap:4px}.bottom{left:9px;right:9px}}
 @media(max-height:570px) and (min-width:681px){.bottom .pack{display:none}}
 @media(max-height:470px){.panel .pack{padding:5px;margin-bottom:5px}.panel .pack small{display:none}}
+
+#rebuild{width:100%;gap:9px;padding:8px 12px;font-size:13px;font-weight:600;background:#212229;border:1px solid var(--border);color:#d0d2da;border-radius:10px}
+#rebuild svg{width:16px;height:16px}#recCount{margin-left:auto;font-variant-numeric:tabular-nums}
+#rebuild:hover,#rebuild.on{color:#ff9a6b;border-color:#ff79428c;background:#ff794215}
+.filter label[hidden]{display:none}body.recon .bottom .pack span:before{content:none}
+@media(max-width:1010px){body.recon .bottom .pack span:before{content:"250 моделей · ZIP";font-size:12px}}
+@media(max-width:370px){body.recon .bottom .pack span:before{content:"250 · ZIP"}}
+@media(max-height:420px){#cats{margin:4px 0}#rebuild{padding:4px 9px}aside{overflow:auto}nav#list{min-height:100px}}

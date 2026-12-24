@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Барвиха · 3D-каталог</title><link rel="stylesheet" href="style.css?v=6"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Барвиха · 3D-каталог</title><link rel="stylesheet" href="style.css?v=7"></head>
 <body>
 <aside>
 <header><svg width="36" height="38" viewBox="0 0 36 38" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M0 12 16 21V38L0 29Z M20 21 36 12V19L20 28Z M20 31 36 22V29L20 38Z"/></svg><strong>БАРВИХА</strong><b>3D</b><button class="mobile" id="close" data-icon="close" title="Закрыть"></button></header>
@@ -7,7 +7,8 @@
 <a class="pack" href="Barvikha-39-skins.zip" download="Barvikha-39-skins.zip"><i data-icon="download"></i><span>Скачать 39 скинов с текстурами<small>ZIP · 63 МБ · DFF, PNG, GLB</small></span></a>
 <div class="search"><i data-icon="search"></i><input id="q" type="search" placeholder="Поиск по названию или ID" aria-label="Поиск"><kbd>/</kbd></div>
 <div id="cats" class="segment"><button class="on">Все</button><button>Скины</button><button>Аксессуары</button><button title="Избранное" data-icon="heart"></button></div>
-<div class="filter"><label><select id="filter" aria-label="Фильтр каталога"><option>Доступны в 3D</option><option>Скины Барвихи</option><option>С текстурами</option><option>Без текстур</option><option>Все файлы</option><option>Без просмотра</option><option>Есть PNG</option><option selected>Барвиха и аксессуары</option></select><i data-icon="down"></i></label><span id="count"></span></div>
+<button id="rebuild" aria-pressed="false"><i data-icon="mesh"></i>Реконструкции<span id="recCount"></span></button>
+<div class="filter"><span id="approxNote" hidden>На моделях SA-MP</span><label><select id="filter" aria-label="Фильтр каталога"><option>Доступны в 3D</option><option>Скины Барвихи</option><option>С текстурами</option><option>Без текстур</option><option>Все файлы</option><option>Без просмотра</option><option>Есть PNG</option><option selected>Барвиха и аксессуары</option></select><i data-icon="down"></i></label><span id="count"></span></div>
 </section>
 <nav id="list"></nav>
 </aside>
@@ -26,7 +27,7 @@
 <button id="info" data-icon="info" title="Сведения и управление"></button>
 </div>
 <div class="hint"><span><i data-icon="mouse"></i>ЛКМ · вращение</span><span>Колесо · масштаб</span><span>ПКМ · перемещение</span></div>
-<dialog id="details"><button id="done" data-icon="close" title="Закрыть"></button><h2>О модели</h2><div id="meta"></div><h3>Управление</h3><p>Клик по карточке открывает просмотр. Чтобы скачать исходную модель, нажмите DFF. Кнопка PNG сохраняет ZIP с отдельными текстурами. Кнопка GLB сохраняет 3D-модель с доступными текстурами. Вращайте модель левой кнопкой мыши, перемещайте правой. Колесо меняет масштаб. На сенсорном экране используйте один или два пальца.</p><p>← и → переключают модели, пробел включает вращение, R возвращает исходный ракурс.</p><p>В основной подборке 40 ID Барвихи с текстурами и 302 аксессуара. У двух ID совпадает модель Си-Джея. Ещё пять скинов доступны через «Скины» → «Без текстур». Ещё 441 файл имеет неподдерживаемый формат. Их можно найти через фильтр «Все файлы».</p></dialog>
+<dialog id="details"><button id="done" data-icon="close" title="Закрыть"></button><h2>О модели</h2><div id="meta"></div><h3>Управление</h3><p>Клик по карточке открывает просмотр. Чтобы скачать модель, нажмите DFF. Кнопка PNG сохраняет ZIP с отдельными текстурами. Кнопка GLB сохраняет 3D-модель с доступными текстурами. Вращайте модель левой кнопкой мыши, перемещайте правой. Колесо меняет масштаб. На сенсорном экране используйте один или два пальца.</p><p>← и → переключают модели, пробел включает вращение, R возвращает исходный ракурс.</p><p>В разделе «Реконструкции» использованы модели SA-MP с фрагментами текстур Барвихи. Лица, одежда и пропорции могут отличаться от игры. Архив реконструкций скачивается отдельно.</p><p>В основной подборке 40 ID Барвихи с текстурами и 302 аксессуара. У двух ID совпадает модель Си-Джея. Ещё пять скинов доступны через «Скины» → «Без текстур». Ещё 441 файл имеет неподдерживаемый формат. Их можно найти через фильтр «Все файлы».</p></dialog>
 </main>
-<script src="three.min.js"></script><script src="orbit.js"></script><script src="catalog.js?v=4"></script><script src="view.js"></script><script src="glb.js"></script><script src="app.js?v=5"></script>
+<script src="three.min.js"></script><script src="orbit.js"></script><script src="catalog.js?v=4"></script><script src="recon.js?v=7"></script><script src="view.js?v=7"></script><script src="glb.js"></script><script src="app.js?v=7"></script>
 </body></html>
