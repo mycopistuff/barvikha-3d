@@ -115,7 +115,7 @@ async function choose(x){
 
 
 
- let same=x===chosen;chosen=x;$('dff').disabled=!x;$('glb').disabled=!x?.t||!same&&!model
+ let same=x===chosen;chosen=x;$('dff').disabled=!x;$('glb').disabled=!x?.t||!same||!model||active!==x
 
  if(x){let el=$('k'+x.k);el?.classList.add('on');el?.scrollIntoView({block:'nearest'})}
 
