@@ -7,11 +7,11 @@ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12
 cube:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10',ball:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 11q1-4 5-4',mesh:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10M3 17l9-5V2m0 10 9 5',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6v4',tri:'M12 3 2 21h20ZM7 12h10l-5 9Z',file:'M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h4'}
 function icon(n){return '<svg aria-hidden="true" class="'+(n==='search'?'lens':n)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);if(el.title)el.setAttribute('aria-label',el.title)})
-const stage=$('stage'),list=$('list'),q=$('q'),filter=$('filter'),fmt=n=>n.toLocaleString('ru-RU'),cats=['Скин Барвихи','Скин GTA / SA-MP','Аксессуар']
+const stage=$('stage'),list=$('list'),q=$('q'),filter=$('filter'),fmt=n=>n.toLocaleString('ru-RU'),cats=['Скин Барвихи','Кастомный скин','Аксессуар']
 const names={474:'Охранник в красном',473:'Фронтмен',472:'Кукла',471:'Игрок 001',448:'Бэтмен',449:'Чаки',457:'Джокер',458:'Марат',459:'Рик',451:'Си-Джей',452:'Си-Джей 2',456:'Шут',478:'Томми Версетти',443:'Водолаз',447:'Ветеран',464:'Фермер',465:'Полицейская',466:'Хабиб',468:'Ниндзя',463:'Ведьма',470:'Рабочий',441:'Девушка в противогазе',442:'Человек в маске',440:'Чёрно-белый',450:'Чушпан',439:'Незнакомец',5:'Рюкзак',15:'Тыква',16:'Маска Билли',17:'Маска охранника',6:'Сигарета'}
 const first=[474,448,457,458,441,449,459,451,456,473,465,466,478,463,468,443,15,16,17,5]
 items.sort((a,b)=>(first.includes(a.k)?first.indexOf(a.k):999)-(first.includes(b.k)?first.indexOf(b.k):999))
-const label=x=>names[x.k]||x.n,group=x=>x.c===2?'Аксессуар':x.c===0?'Барвиха · ID '+x.id:'GTA / SA-MP'
+const label=x=>names[x.k]||x.n,group=x=>x.c===2?'Аксессуар':x.c===0?'Барвиха · ID '+x.id:'Кастомный скин'
 let fav=new Set(),cat=0,results=[],chosen=null
 try{fav=new Set(JSON.parse(localStorage.getItem('brv_fav')||'[]'))}catch{}
 function segment(id,i){[...$(id).children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}
