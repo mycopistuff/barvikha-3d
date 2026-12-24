@@ -24,3 +24,12 @@ main.light{background:radial-gradient(#f5f6fa,#c6ccd3);color:#1a1d25}.light #tag
 @media(max-height:570px){#dl{top:46px}}
 
 #meta{overflow-wrap:anywhere}.caption{max-width:calc(100% - 380px)}@media(max-width:1180px){.caption{max-width:calc(100% - 164px)}#dl{top:66px}#stats{top:155px}}@media(max-width:680px){#dl{top:83px}#filename{max-width:70vw}.caption{max-width:calc(100% - 148px)}#dl button{font-size:12px;padding:0 12px}}
+.pack{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;padding:10px 6px;border-radius:11px;background:#ff7942;color:#19191c;font-size:14px;font-weight:700;text-decoration:none;line-height:1.35}
+.pack small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#512715;letter-spacing:.35px}
+.pack:hover{background:#ff986b}.pack:focus-visible{outline:2px solid white;outline-offset:3px}
+.bottom .pack{display:none}
+@media(max-width:1130px){.pack{font-size:13px;gap:7px}}
+@media(max-width:1010px) and (min-width:681px){.bottom .pack{display:flex;position:absolute;right:0;bottom:58px;margin:0;font-size:12px;padding:8px 12px}.bottom .pack span{font-size:0}.bottom .pack span:before{content:"39 скинов · ZIP";font-size:12px}.bottom .pack small{display:none}}
+@media(max-width:680px){.bottom .pack{display:flex;margin:0;padding:7px 10px;gap:5px;height:36px}.bottom .pack span{font-size:0}.bottom .pack span:before{content:"39 скинов · ZIP";font-size:12px}.bottom .pack small{display:none}.pager{gap:4px}.bottom{left:9px;right:9px}}
+@media(max-height:570px) and (min-width:681px){.bottom .pack{display:none}}
+@media(max-height:470px){.panel .pack{padding:5px;margin-bottom:5px}.panel .pack small{display:none}}
