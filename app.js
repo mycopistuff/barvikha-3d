@@ -8,6 +8,7 @@ cube:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10',ball:'M22 12a10 10 0 1 1-20 0
 function icon(n){return '<svg aria-hidden="true" class="'+(n==='search'?'lens':n)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);if(el.title)el.setAttribute('aria-label',el.title)})
 const stage=$('stage'),list=$('list'),q=$('q'),filter=$('filter'),fmt=n=>n.toLocaleString('ru-RU'),cats=['Скин Барвихи','Кастомный скин','Аксессуар']
+const missingMaps={"1014": ["1", "2", "3", "4"], "1016": ["body", "eyeycg", "hat2", "headycg", "mthycg"], "1019": ["em1100", "em1101", "em1102", "em1103"], "1020": ["em5100", "em5101", "em5102", "em5103", "em5104"], "1021": ["em1500", "em1501"]}
 const names={474:'Охранник в красном',473:'Фронтмен',472:'Кукла',471:'Игрок 001',448:'Бэтмен',449:'Чаки',457:'Джокер',458:'Марат',459:'Рик',451:'Си-Джей',452:'Си-Джей 2',456:'Шут',478:'Томми Версетти',443:'Водолаз',447:'Ветеран',464:'Фермер',465:'Полицейская',466:'Хабиб',468:'Ниндзя',463:'Ведьма',470:'Рабочий',441:'Девушка в противогазе',442:'Человек в маске',440:'Чёрно-белый',450:'Чушпан',439:'Незнакомец',5:'Рюкзак',15:'Тыква',16:'Маска Билли',17:'Маска охранника',6:'Сигарета'}
 const first=[474,448,457,458,441,449,459,451,456,473,465,466,478,463,468,443,15,16,17,5]
 items.sort((a,b)=>(first.includes(a.k)?first.indexOf(a.k):999)-(first.includes(b.k)?first.indexOf(b.k):999))
@@ -19,14 +20,15 @@ function browse(t){document.body.classList.toggle('browse',t)}
 $('open').onclick=()=>browse(true);$('close').onclick=()=>browse(false)
 stage.addEventListener('pointerdown',()=>browse(false))
 function refresh(keep=false){
+ filter.options[7].textContent=['Барвиха и аксессуары','Скины с текстурами','Аксессуары в 3D','Основная подборка'][cat]
  let s=q.value.trim().toLowerCase().replace(/\.dff$/,'')
- results=items.filter(x=>(!cat||cat===1&&x.c!==2||cat===2&&x.c===2||cat===3&&fav.has(x.k))&&[!!x.t,x.c===0&&x.t,!!x.tex,x.t&&!x.tex,true,!x.t,!!x.png][filter.selectedIndex]&&(!s||(label(x)+' '+x.n+' '+group(x)).toLowerCase().includes(s)))
+ results=items.filter(x=>(!cat||cat===1&&x.c!==2||cat===2&&x.c===2||cat===3&&fav.has(x.k))&&[!!x.t,x.c===0&&x.t,!!x.tex,x.t&&!x.tex,true,!x.t,!!x.png,!!x.t&&(x.c===2||!!x.tex)][filter.selectedIndex]&&(!s||(label(x)+' '+x.n+' '+group(x)).toLowerCase().includes(s)))
  $('count').textContent=fmt(results.length)
  list.replaceChildren()
  for(const x of results){
  let b=document.createElement('button');b.className='row';b.id='k'+x.k;b.title=x.n+'.dff'
  b.innerHTML='<span class="thumb '+(x.c<2?'skin':'')+'">'+(x.t?'<img loading="lazy" alt="" src="thumbs/'+x.k+'.webp">':icon('file'))+'</span><span class="txt"><b></b><small></small></span>'+(fav.has(x.k)?icon('heart'):x.t?icon('right'):'')
- b.querySelector('b').textContent=label(x);b.querySelector('small').textContent=x.t?group(x):x.stub?'Заготовка':'Нет 3D · '+group(x)
+ b.querySelector('b').textContent=label(x);b.querySelector('small').textContent=x.t?group(x)+(!x.tex?' · Без текстур':''):x.stub?'Заготовка':'Нет 3D · '+group(x)
  b.onclick=()=>{choose(x);browse(false)};list.append(b)}
  if(!results.length)list.innerHTML='<div class="empty">'+(cat===3?'В избранном нет подходящих моделей':'Ничего не найдено')+'</div>'
  if(!keep)list.scrollTop=0
@@ -37,12 +39,12 @@ async function choose(x){
  if(chosen)$('k'+chosen.k)?.classList.remove('on')
  $('png').disabled=!x?.png
  $('png').title=x?.png?'Скачать текстуры в ZIP · '+x.png.join(', '):'Отдельные текстуры не найдены'
- $('filename').textContent+=x?.png?'  ·  '+x.png.length+' PNG'+(x.matched?' по имени':x.approx?' по подбору':''):''
+
  let same=x===chosen;chosen=x;$('dff').disabled=!x;$('glb').disabled=!x?.t||!same&&!model
  if(x){let el=$('k'+x.k);el?.classList.add('on');el?.scrollIntoView({block:'nearest'})}
  $('name').textContent=x?label(x):'Нет моделей'
  $('tag').textContent=x?cats[x.c]+(x.id!=null?' • ID '+x.id:''):'Каталог'
- $('filename').textContent=x?x.n+'.dff':''
+ $('filename').textContent=x?x.n+'.dff'+(x.png?' · '+x.png.length+' PNG'+(x.matched?' по имени':x.approx?' по подбору':''):x.t?' · Без текстур':''):''
  $('stats').innerHTML=x?.t?icon('tri')+fmt(x.t)+' треуг.':''
  $('pos').textContent=results.indexOf(x)+1+' / '+results.length
  $('like').classList.toggle('on',!!x&&fav.has(x.k));$('like').disabled=!x
@@ -68,7 +70,7 @@ $('reset').onclick=()=>{ctrl.autoRotate=false;$('rotate').classList.remove('on')
 $('grid').onclick=()=>grid.visible=$('grid').classList.toggle('on')
 $('light').onclick=()=>{stage.classList.toggle('light');$('light').classList.toggle('on')}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{stage.classList.toggle('expanded')}}
-$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',x.png?'Текстуры PNG · '+x.png.join(', '):'Отдельных PNG нет',x.matched&&x.png?'Совпадение по имени файла. Текстура не проверена на модели.':!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
+$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',x.png?'Текстуры PNG · '+x.png.join(', '):missingMaps[x.k]?'Нет текстур · '+missingMaps[x.k].join(', '):'Отдельных PNG нет',x.matched&&x.png?'Совпадение по имени файла. Текстура не проверена на модели.':!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
 $('done').onclick=()=>$('details').close()
 document.addEventListener('keydown',e=>{
  if($('details').open||e.metaKey||e.ctrlKey||e.altKey)return
