@@ -22,3 +22,5 @@ main.light{background:radial-gradient(#f5f6fa,#c6ccd3);color:#1a1d25}.light #tag
 @media(max-width:1180px){#dl{position:absolute;top:55px;right:0}#stats{top:142px}.caption{max-width:66%}}
 @media(max-width:680px){#dl{top:51px}#dl button{height:32px;padding:0 9px;gap:3px;font-size:11px}#dl svg{width:14px}#stats{display:none}#toast{top:18%}#filename{max-width:42vw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}
 @media(max-height:570px){#dl{top:46px}}
+
+#meta{overflow-wrap:anywhere}.caption{max-width:calc(100% - 380px)}@media(max-width:1180px){.caption{max-width:calc(100% - 164px)}#dl{top:66px}#stats{top:155px}}@media(max-width:680px){#dl{top:83px}#filename{max-width:70vw}.caption{max-width:calc(100% - 148px)}#dl button{font-size:12px;padding:0 12px}}

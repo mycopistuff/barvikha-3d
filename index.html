@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Барвиха · 3D-каталог</title><link rel="stylesheet" href="style.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Барвиха · 3D-каталог</title><link rel="stylesheet" href="style.css?v=4"></head>
 <body>
 <aside>
 <header><svg width="36" height="38" viewBox="0 0 36 38" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M0 12 16 21V38L0 29Z M20 21 36 12V19L20 28Z M20 31 36 22V29L20 38Z"/></svg><strong>БАРВИХА</strong><b>3D</b><button class="mobile" id="close" data-icon="close" title="Закрыть"></button></header>
 <section class="panel">
 <div class="search"><i data-icon="search"></i><input id="q" type="search" placeholder="Поиск по названию или ID" aria-label="Поиск"><kbd>/</kbd></div>
 <div id="cats" class="segment"><button class="on">Все</button><button>Скины</button><button>Аксессуары</button><button title="Избранное" data-icon="heart"></button></div>
-<div class="filter"><label><select id="filter" aria-label="Фильтр каталога"><option>Доступны в 3D</option><option>Скины Барвихи</option><option>С текстурами</option><option>Без текстур</option><option>Все файлы</option><option>Без просмотра</option></select><i data-icon="down"></i></label><span id="count"></span></div>
+<div class="filter"><label><select id="filter" aria-label="Фильтр каталога"><option>Доступны в 3D</option><option>Скины Барвихи</option><option>С текстурами</option><option>Без текстур</option><option>Все файлы</option><option>Без просмотра</option><option>Есть PNG</option></select><i data-icon="down"></i></label><span id="count"></span></div>
 </section>
 <nav id="list"></nav>
 </aside>
@@ -14,7 +14,7 @@
 <canvas></canvas>
 <div class="top"><button class="mobile" id="open" data-icon="menu" title="Каталог"></button>
 <div class="caption"><div id="tag"></div><h1 id="name"></h1><div id="filename"></div></div>
-<div class="tools"><div id="dl"><button id="dff" title="Скачать исходный файл DFF"><i data-icon="download"></i>DFF</button><button id="glb" title="Скачать GLB для Blender"><i data-icon="download"></i>GLB</button></div><button id="like" data-icon="heart" title="В избранное"></button><button id="full" data-icon="full" title="Во весь экран (F)"></button></div></div>
+<div class="tools"><div id="dl"><button id="dff" title="Скачать исходный файл DFF"><i data-icon="download"></i>DFF</button><button id="png" title="Скачать отдельные текстуры PNG в ZIP"><i data-icon="download"></i>PNG</button><button id="glb" title="Скачать GLB для Blender"><i data-icon="download"></i>GLB</button></div><button id="like" data-icon="heart" title="В избранное"></button><button id="full" data-icon="full" title="Во весь экран (F)"></button></div></div>
 <div id="msg" hidden></div>
 <div class="dock"><button data-icon="plus" id="plus" title="Приблизить (+)"></button><button data-icon="minus" id="minus" title="Отдалить (−)"></button><button data-icon="focus" id="reset" title="Исходный ракурс (R)"></button><hr><button data-icon="rotate" id="rotate" title="Автовращение (пробел)"></button><button data-icon="grid" id="grid" class="on" title="Сетка пола (G)"></button><button data-icon="sun" id="light" title="Сменить фон"></button></div>
 <div role="status" id="toast" hidden></div><div id="stats"></div>
@@ -24,7 +24,7 @@
 <button id="info" data-icon="info" title="Сведения и управление"></button>
 </div>
 <div class="hint"><span><i data-icon="mouse"></i>ЛКМ · вращение</span><span>Колесо · масштаб</span><span>ПКМ · перемещение</span></div>
-<dialog id="details"><button id="done" data-icon="close" title="Закрыть"></button><h2>О модели</h2><div id="meta"></div><h3>Управление</h3><p>Клик по карточке открывает просмотр. Чтобы скачать исходную модель, нажмите DFF. Кнопка GLB сохраняет 3D-модель с доступными текстурами. Вращайте модель левой кнопкой мыши, перемещайте правой. Колесо меняет масштаб. На сенсорном экране используйте один или два пальца.</p><p>← и → переключают модели, пробел включает вращение, R возвращает исходный ракурс.</p><p>Для 3D доступны 347 моделей. Ещё 441 файл имеет неподдерживаемый формат. Их можно найти через фильтр «Все файлы».</p></dialog>
+<dialog id="details"><button id="done" data-icon="close" title="Закрыть"></button><h2>О модели</h2><div id="meta"></div><h3>Управление</h3><p>Клик по карточке открывает просмотр. Чтобы скачать исходную модель, нажмите DFF. Кнопка PNG сохраняет ZIP с отдельными текстурами. Кнопка GLB сохраняет 3D-модель с доступными текстурами. Вращайте модель левой кнопкой мыши, перемещайте правой. Колесо меняет масштаб. На сенсорном экране используйте один или два пальца.</p><p>← и → переключают модели, пробел включает вращение, R возвращает исходный ракурс.</p><p>Для 3D доступны 347 моделей. Ещё 441 файл имеет неподдерживаемый формат. Их можно найти через фильтр «Все файлы».</p></dialog>
 </main>
-<script src="three.min.js"></script><script src="orbit.js"></script><script src="catalog.js?v=3"></script><script src="view.js"></script><script src="glb.js"></script><script src="app.js?v=3"></script>
+<script src="three.min.js"></script><script src="orbit.js"></script><script src="catalog.js?v=4"></script><script src="view.js"></script><script src="glb.js"></script><script src="app.js?v=4"></script>
 </body></html>

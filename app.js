@@ -20,7 +20,7 @@ $('open').onclick=()=>browse(true);$('close').onclick=()=>browse(false)
 stage.addEventListener('pointerdown',()=>browse(false))
 function refresh(keep=false){
  let s=q.value.trim().toLowerCase().replace(/\.dff$/,'')
- results=items.filter(x=>(!cat||cat===1&&x.c!==2||cat===2&&x.c===2||cat===3&&fav.has(x.k))&&[!!x.t,x.c===0&&x.t,!!x.tex,x.t&&!x.tex,true,!x.t][filter.selectedIndex]&&(!s||(label(x)+' '+x.n+' '+group(x)).toLowerCase().includes(s)))
+ results=items.filter(x=>(!cat||cat===1&&x.c!==2||cat===2&&x.c===2||cat===3&&fav.has(x.k))&&[!!x.t,x.c===0&&x.t,!!x.tex,x.t&&!x.tex,true,!x.t,!!x.png][filter.selectedIndex]&&(!s||(label(x)+' '+x.n+' '+group(x)).toLowerCase().includes(s)))
  $('count').textContent=fmt(results.length)
  list.replaceChildren()
  for(const x of results){
@@ -35,6 +35,9 @@ function refresh(keep=false){
 function message(head='',txt=''){$('msg').hidden=!head;$('msg').innerHTML='<b>'+head+'</b>'+txt}
 async function choose(x){
  if(chosen)$('k'+chosen.k)?.classList.remove('on')
+ $('png').disabled=!x?.png
+ $('png').title=x?.png?'Скачать текстуры в ZIP · '+x.png.join(', '):'Отдельные текстуры не найдены'
+ $('filename').textContent+=x?.png?'  ·  '+x.png.length+' PNG'+(x.matched?' по имени':x.approx?' по подбору':''):''
  let same=x===chosen;chosen=x;$('dff').disabled=!x;$('glb').disabled=!x?.t||!same&&!model
  if(x){let el=$('k'+x.k);el?.classList.add('on');el?.scrollIntoView({block:'nearest'})}
  $('name').textContent=x?label(x):'Нет моделей'
@@ -65,7 +68,7 @@ $('reset').onclick=()=>{ctrl.autoRotate=false;$('rotate').classList.remove('on')
 $('grid').onclick=()=>grid.visible=$('grid').classList.toggle('on')
 $('light').onclick=()=>{stage.classList.toggle('light');$('light').classList.toggle('on')}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{stage.classList.toggle('expanded')}}
-$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
+$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',x.png?'Текстуры PNG · '+x.png.join(', '):'Отдельных PNG нет',x.matched&&x.png?'Совпадение по имени файла. Текстура не проверена на модели.':!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
 $('done').onclick=()=>$('details').close()
 document.addEventListener('keydown',e=>{
  if($('details').open||e.metaKey||e.ctrlKey||e.altKey)return
@@ -97,6 +100,17 @@ function downloadDff(x){
  document.head.append(script)
 }
 $('dff').onclick=()=>downloadDff(chosen)
+function textureFile(k,s){
+ const x=items.find(i=>i.k===k)
+ if(x?.png)saveFile(decode(s,Uint8Array),x.n+(x.matched?'_by_name':x.approx?'_approx':'')+'_textures.zip','application/zip')
+}
+$('png').onclick=()=>{
+ if(!chosen?.png)return
+ const script=document.createElement('script')
+ script.src='textures/'+chosen.k+'.js';script.onload=()=>script.remove()
+ script.onerror=()=>{script.remove();toast('Не удалось открыть архив текстур')}
+ document.head.append(script)
+}
 $('glb').onclick=async()=>{
  if(!model||!chosen)return
  const x=chosen,copy=new T.Group();copy.name=x.n
