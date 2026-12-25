@@ -42,9 +42,17 @@ items.sort((a,b)=>(first.includes(a.k)?first.indexOf(a.k):999)-(first.includes(b
 
 const label=x=>names[x.k]||(x.c===3?x.n.slice(0,-6):x.n),group=x=>x.c===3?'Реконструкция · ID '+x.id:x.c===2?'Аксессуар':x.c===0?'Барвиха · ID '+x.id:'Кастомный скин'
 
+const reconstructionsById=new Map(items.filter(item=>item.c===3).map(item=>[item.id,item]))
+const replacementKeys=new Map()
+for(const item of items){
+ if(item.c!==0||item.t)continue
+ const replacement=reconstructionsById.get(item.id)
+ if(replacement)replacementKeys.set(item.k,replacement.k)
+}
+
 let fav=new Set(),cat=0,results=[],chosen=null
 
-try{fav=new Set(JSON.parse(localStorage.getItem('brv_fav')||'[]'))}catch{}
+try{fav=new Set(JSON.parse(localStorage.getItem('brv_fav')||'[]').map(key=>replacementKeys.get(key)??key))}catch{}
 
 function segment(id,i){[...$(id).children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}
 
@@ -56,7 +64,7 @@ stage.addEventListener('pointerdown',()=>browse(false))
 
 function refresh(keep=false){
 
- filter.options[7].textContent=['Барвиха и аксессуары','Скины с текстурами','Аксессуары в 3D','Основная подборка','Реконструкции','Полиция','ФСБ'][cat]
+ filter.options[7].textContent=['Основная подборка','Скины с текстурами','Аксессуары в 3D','Основная подборка','Реконструкции','Полиция','ФСБ'][cat]
 
  let s=q.value.trim().toLowerCase().replace(/\.dff$/,'')
 
@@ -67,12 +75,11 @@ function refresh(keep=false){
   return s.split(/\s+/).every(word=>text.includes(word))
  }
  results=items.filter(x=>{
-  if(!matches(x))return false
+  if(replacementKeys.has(x.k)||!matches(x))return false
   if(cat>=5)return x.service===cat
   if(cat===4)return x.c===3
   if(cat===3&&!fav.has(x.k))return false
   if(cat===2&&x.c!==2||cat===1&&x.c===2)return false
-  if(cat!==3&&x.c===3&&(!s||![0,2,6,7].includes(filter.selectedIndex)))return false
   return [!!x.t,x.c===0&&x.t,!!x.tex,x.t&&!x.tex,true,!x.t,!!x.png,!!x.t&&(x.c===2||!!x.tex)][filter.selectedIndex]
  })
  if(cat>=5){
