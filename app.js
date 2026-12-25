@@ -23,7 +23,7 @@ const missingMaps={"1014": ["1", "2", "3", "4"], "1016": ["body", "eyeycg", "hat
 const names={474:'Охранник в красном',473:'Фронтмен',472:'Кукла',471:'Игрок 001',448:'Бэтмен',449:'Чаки',457:'Джокер',458:'Марат',459:'Рик',451:'Си-Джей',452:'Си-Джей 2',456:'Шут',478:'Томми Версетти',443:'Водолаз',447:'Ветеран',464:'Фермер',465:'Полицейская',466:'Хабиб',468:'Ниндзя',463:'Ведьма',470:'Рабочий',441:'Девушка в противогазе',442:'Человек в маске',440:'Чёрно-белый',450:'Чушпан',439:'Незнакомец',5:'Рюкзак',15:'Тыква',16:'Маска Билли',17:'Маска охранника',6:'Сигарета'}
 
 const serviceGroups=[
- {slug:'police',title:'Полиция',size:'5,0',keywords:'полиция полиции полицейский полицейские ппс мвд police коп',rows:{
+ {slug:'police',title:'Полиция',size:'5',keywords:'полиция полиции полицейский полицейские ппс мвд police коп',rows:{
   66:'Сотрудник полиции',67:'Инспектор ДПС',68:'ДПС в синей форме',69:'Генерал полиции',70:'ОМОН',71:'Следователь',103:'Полицейская',255:'ДПС в жилете',268:'Полицейский'}},
  {slug:'fsb',title:'ФСБ',size:'2,8',keywords:'фсб fsb федеральная служба безопасности агент',rows:{
   93:'Агент · текстуры ФСБ',99:'Офицер ФСБ',100:'Сотрудница ФСБ',101:'ФСБ в бронежилете',102:'Спецназ ФСБ',264:'Боец ФСБ',265:'Офицер ФСБ · женский'}}
@@ -89,7 +89,7 @@ function refresh(keep=false){
 
  let b=document.createElement('button');b.className='row';b.id='k'+x.k;b.title=x.n+'.dff'
 
- b.innerHTML='<span class="thumb '+(x.c!==2?'skin':'')+'">'+(x.t?'<img loading="lazy" alt="" src="thumbs/'+x.k+'.webp?v=9">':icon('file'))+'</span><span class="txt"><b></b><small></small></span>'+(fav.has(x.k)?icon('heart'):x.t?icon('right'):'')
+ b.innerHTML='<span class="thumb '+(x.c!==2?'skin':'')+'">'+(x.t?'<img loading="lazy" alt="" src="thumbs/'+x.k+'.webp?v=10">':icon('file'))+'</span><span class="txt"><b></b><small></small></span>'+(fav.has(x.k)?icon('heart'):x.t?icon('right'):'')
 
  b.querySelector('b').textContent=label(x);b.querySelector('small').textContent=x.t?group(x)+(!x.tex?' · Без текстур':''):x.stub?'Заготовка':'Нет 3D · '+group(x)
 
@@ -184,9 +184,9 @@ function category(i){
  $('approxNote').textContent=i===5?'1 оригинал и 8 реконструкций':i===6?'7 реконструкций':'На моделях SA-MP'
  for(const {a,text,file} of packs){
   a.download=service?'Barvikha-'+service.slug+'.zip':rec?'Barvikha-reconstructions.zip':file
-  a.setAttribute('href',a.download+(rec?'?v=9':''))
+  a.setAttribute('href',a.download+(i>=4?'?v=10':''))
   const heading=service?service.title+' · скачать '+Object.keys(service.rows).length+' скинов':'Скачать '+recCount+' реконструкций'
-  a.querySelector('span').innerHTML=i>=4?heading+'<small>ZIP · '+(service?service.size:'90')+' МБ · DFF, PNG, GLB</small>':text
+  a.querySelector('span').innerHTML=i>=4?heading+'<small>ZIP · '+(service?service.size:'88,8')+' МБ · DFF, PNG, GLB</small>':text
  }
  if(i===2&&filter.selectedIndex===1)filter.selectedIndex=0
  if(location.hash!==sectionHashes[i])history.replaceState(null,'',location.pathname+location.search+sectionHashes[i])
@@ -213,7 +213,7 @@ $('light').onclick=()=>{stage.classList.toggle('light');$('light').classList.tog
 
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{stage.classList.toggle('expanded')}}
 
-$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.c===3?'Основа SA-MP · '+x.base+'.dff':x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',x.png?'Текстуры PNG · '+x.png.join(', '):missingMaps[x.k]?'Нет текстур · '+missingMaps[x.k].join(', '):'Отдельных PNG нет',x.c===3?'Текстуры Барвихи · '+x.used.join(', ')+'\n'+(x.faceFit==='aligned'?'Лицо совмещено по глазам, носу и рту. ':x.faceFit==='mask'?'Использована текстура маски. ':'Лицо базовой модели. ')+'Приблизительное совпадение. Возможны смещения и швы.':x.matched&&x.png?'Совпадение по имени файла. Текстура не проверена на модели.':!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
+$('info').onclick=()=>{let x=chosen;$('meta').textContent=x?[x.n+'.dff',x.c===3?'Основа SA-MP · '+x.base+'.dff':x.src+'.img',x.t?fmt(x.v)+' вершин · '+fmt(x.t)+' треугольников':'Без просмотра',x.png?'Текстуры PNG · '+x.png.join(', '):missingMaps[x.k]?'Нет текстур · '+missingMaps[x.k].join(', '):'Отдельных PNG нет',x.c===3?'Текстуры Барвихи · '+x.used.join(', ')+'\n'+(['aligned','refined'].includes(x.faceFit)?'Лицо совмещено по глазам, носу и рту. ':x.faceFit==='mask'?'Использована текстура маски. ':'Лицо базовой модели. ')+'Приблизительное совпадение. Возможны смещения и швы.':x.matched&&x.png?'Совпадение по имени файла. Текстура не проверена на модели.':!x.t?'':x.approx?'Текстура подобрана визуально и может отличаться от игровой.':!x.tex?'Без текстур. Показан нейтральный материал.':x.tex<x.total?'Текстуры найдены для части материалов.':'Игровые текстуры'].join('\n'):'Нет выбранной модели';$('details').showModal()}
 
 $('done').onclick=()=>$('details').close()
 
@@ -267,7 +267,7 @@ function downloadDff(x){
 
  let script=document.createElement('script')
 
- script.src='original/'+x.k+'.js?v=9';script.onload=()=>script.remove()
+ script.src='original/'+x.k+'.js?v=10';script.onload=()=>script.remove()
 
  script.onerror=()=>{script.remove();toast('Не удалось прочитать исходный файл')}
 
@@ -291,7 +291,7 @@ $('png').onclick=()=>{
 
  const script=document.createElement('script')
 
- script.src='textures/'+chosen.k+'.js?v=9';script.onload=()=>script.remove()
+ script.src='textures/'+chosen.k+'.js?v=10';script.onload=()=>script.remove()
 
  script.onerror=()=>{script.remove();toast('Не удалось открыть архив текстур')}
 

@@ -32,7 +32,7 @@ function decode(s,C){let bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));retur
 
 function loadAsset(k,data){waiting.get(k)?.(data);waiting.delete(k)}
 
-function request(k){return new Promise((res,rej)=>{const script=document.createElement('script');waiting.set(k,res);script.src='data/'+k+'.js?v=9';script.onload=()=>script.remove();script.onerror=()=>{waiting.delete(k);script.remove();rej(Error('Нет файла модели'))};document.head.appendChild(script)})}
+function request(k){return new Promise((res,rej)=>{const script=document.createElement('script');waiting.set(k,res);script.src='data/'+k+'.js?v=10';script.onload=()=>script.remove();script.onerror=()=>{waiting.delete(k);script.remove();rej(Error('Нет файла модели'))};document.head.appendChild(script)})}
 
 function release(o){if(!o)return;scene.remove(o);o.traverse(m=>{if(m.isMesh){m.geometry.dispose();for(let mt of m.material){mt.userData.tex?.dispose();mt.dispose()}}})}
 
